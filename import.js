@@ -59,8 +59,33 @@ async function loadCourse(file,remember){
  }catch(error){message.textContent=error.message;picker.disabled=false;picker.value=''}
 }
 picker.onchange=()=>{if(picker.files[0])loadCourse(picker.files[0],document.getElementById('remember').checked)}
+
+async function fromGitHub(secret){
+ const bytes=Uint8Array.from(secret.match(/../g),part=>parseInt(part,16))
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+ const pieces=[]
+ for(let i=1;i<=39;i++){
+   message.textContent='Ouverture du cours · '+i+' / 39'
+   const response=await fetch('kalima.zip.'+i+'.enc',{referrerPolicy:'no-referrer'})
+   if(!response.ok)throw Error('Archive indisponible')
+   const encrypted=new Uint8Array(await response.arrayBuffer())
+   pieces.push(await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.subarray(0,12)},key,encrypted.subarray(12)))
+ }
+ return new Blob(pieces,{type:'application/zip'})
+}
 ;(async()=>{
+ const secret=new URLSearchParams(location.hash.slice(1)).get('k')
+ if(secret) history.replaceState(null,'',location.pathname)
  const saved=await cacheZip().catch(()=>null)
- if(saved)await loadCourse(saved,false)
- else{message.textContent='';picker.disabled=false}
+ if(saved)return loadCourse(saved,false)
+ if(secret){
+  try{
+   if(!/^[a-f0-9]{64}$/.test(secret))throw Error()
+   return await loadCourse(await fromGitHub(secret),document.getElementById('remember').checked)
+  }catch{
+   message.textContent='Impossible de charger le cours. Vérifie ta connexion et rouvre ton lien privé.'
+  }
+ }else message.textContent='Ouvre ton lien privé pour démarrer automatiquement.'
+ picker.disabled=false
 })()
+
