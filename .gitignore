@@ -1,0 +1,6 @@
+*.zip
+media/
+cours.js
+lecteur.js
+calques.js
+inventaire.json
