@@ -1,8 +1,13 @@
-# Kalima
+# Arabia
 
-[Ouvrir Kalima](https://mamousoufiane-stack.github.io/kalima/)
+Application de vocabulaire coranique en français et en arabe. Les 32 leçons comprennent des cartes, des tests de traduction et des exercices d’écoute.
 
-Application personnelle de révision du vocabulaire coranique. Le lien privé ouvre automatiquement le livre. Les 39 parties du ZIP sont chiffrées avec AES-GCM. La clé reste dans le fragment du lien, hors du dépôt. Ne pas partager le lien privé.
+Le lien complet du cours donne accès aux contenus. Il reste hors du dépôt. Le navigateur lit les ressources à la demande et conserve les progrès sur cet appareil.
 
-Le navigateur vérifie l’intégrité du livre reconstitué et peut le conserver localement. Les résultats restent sur chaque appareil. Une copie locale de l’archive peut aussi être importée en secours.
+## Fichiers
+- index.html et style.css présentent le parcours.
+- access.js ouvre le catalogue intégré et récupère les ressources chiffrées à la demande.
+- app.js gère les révisions, le lecteur et les tests.
+- Les polices Nunito et Noto Naskh Arabic sont distribuées sous licence SIL Open Font License.
 
+Le site fonctionne sur HTTPS et en développement local sur localhost.
